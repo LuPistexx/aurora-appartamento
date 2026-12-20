@@ -1,0 +1,17 @@
+# File di sistema macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# File di sistema Windows (utile se apri il progetto altrove)
+Thumbs.db
+Desktop.ini
+
+# Cartelle e file di backup/bozza locali
+backup/
+backups/
+*.bak
+*.tmp
+*.old
+link
