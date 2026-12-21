@@ -90,6 +90,10 @@
       padding: .1rem .38rem;
       border-radius: 6px;
     }
+    .tabella-cookie-wrap { overflow-x: auto; margin-top: 1rem; }
+    .tabella-cookie { width: 100%; border-collapse: collapse; font-size: .92rem; line-height: 1.55; color: var(--testo); }
+    .tabella-cookie th, .tabella-cookie td { border: 1px solid rgba(212, 175, 55, .25); padding: .65rem .75rem; text-align: left; vertical-align: top; }
+    .tabella-cookie th { color: var(--oro-chiaro); font-weight: 600; }
     .privacy-azioni {
       display: flex;
       justify-content: center;
@@ -226,9 +230,32 @@
           <li><strong>Accetta tutto:</strong> abilita anche il caricamento di contenuti esterni (mappa interattiva di Google Maps). Una volta caricata, la mappa può installare cookie propri di Google, regolati dalla sua informativa. Scegliendo "Rifiuta" la mappa viene rimossa.</li>
         </ul>
         <p>
-          La tua scelta viene memorizzata localmente nel browser tramite la chiave tecnica <code>aurora_consenso_v1</code> (<code>localStorage</code>), senza installare cookie di profilazione o analytics.
-          Puoi modificare o revocare la tua scelta in qualsiasi momento cliccando su <strong>"Gestisci cookie"</strong> nel piè di pagina della home page, oppure cancellando i dati del sito dalle impostazioni del tuo browser.
+          La tua scelta viene memorizzata localmente nel browser tramite la chiave tecnica <code>aurora_consenso_v1</code> (<code>localStorage</code>), senza installare cookie di profilazione, marketing o analytics non anonimizzati.
+          Puoi modificare o revocare la tua scelta in qualsiasi momento cliccando su <strong>"Gestisci cookie"</strong> nel piè di pagina della home page, oppure cancellando i dati del sito dalle impostazioni del tuo browser. Il rifiuto non impedisce l'utilizzo del sito: la mappa interattiva resterà disattivata, ma sarà possibile aprire l'indirizzo tramite il link esterno a Google Maps.
         </p>
+        <div class="tabella-cookie-wrap">
+          <table class="tabella-cookie">
+            <thead>
+              <tr><th>Nome</th><th>Fornitore</th><th>Tipo</th><th>Finalità</th><th>Durata</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>aurora_consenso_v1</code></td>
+                <td>Aurora Appartamento</td>
+                <td>Memoria locale tecnica (<code>localStorage</code>, non un cookie)</td>
+                <td>Ricordare accettazione o rifiuto dei contenuti di terze parti</td>
+                <td>Nessuna scadenza automatica; fino a modifica da “Gestisci cookie” o cancellazione dei dati del sito dal browser</td>
+              </tr>
+              <tr>
+                <td>Cookie di terze parti eventualmente installati da Google dopo il consenso</td>
+                <td>Google</td>
+                <td>Terze parti, solo previo consenso</td>
+                <td>Visualizzazione e funzionamento della mappa interattiva di Google Maps</td>
+                <td>Secondo l'informativa di Google; non vengono installati prima del consenso e la mappa viene rimossa in caso di rifiuto o revoca</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <div class="divisore-oro" aria-hidden="true"></div>

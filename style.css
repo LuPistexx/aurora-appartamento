@@ -727,8 +727,8 @@ form .bottone { width: 100%; margin-top: .4rem; }
   line-height: 1.1;
 }
 .cookie-testo { font-size: .95rem; line-height: 1.6; color: var(--testo); }
-.cookie-azioni { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: flex-end; }
-.cookie-btn { min-height: 44px; padding: .65rem 1.4rem; font-size: .74rem; }
+.cookie-azioni { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: stretch; }
+.cookie-btn { flex: 1 1 160px; min-height: 44px; padding: .65rem 1.4rem; font-size: .74rem; text-align: center; }
 
 .link-bottone {
   appearance: none;
@@ -813,7 +813,7 @@ footer a:hover { color: #fff1b5; text-decoration: underline; text-underline-offs
   .medaglia { width: min(44vw, 170px); }
   .recensioni-azioni { flex-direction: column; align-items: stretch; }
   .recensioni-azioni .bottone { width: 100%; }
-  .cookie-azioni { flex-direction: column-reverse; }
+  .cookie-azioni { flex-direction: column; }
   .cookie-azioni .bottone { width: 100%; }
 }
 @media (max-height: 640px) { .scorri { display: none; } }
