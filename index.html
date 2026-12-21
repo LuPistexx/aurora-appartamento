@@ -215,21 +215,21 @@
         <div class="scheda rivela">
           <h3 class="oro-testo">Eccezionale · 10/10</h3>
           <p>Appartamento spazioso e pulito, Fabrizio ci ha accolti con premura facendoci trovare acqua, snack, una bottiglia di vino e anche un pensiero per la nostra bimba piccola. Veramente accogliente, lo consiglio.</p>
-          <p><strong>Simona — Maggio 2024</strong> · <span>Recensione su booking.com</span></p>
+          <p><strong>Ospite — Maggio 2024</strong> · <span>Recensione su booking.com</span></p>
         </div>
 
         <div class="scheda rivela">
           <h3 class="oro-testo">5/5</h3>
           <p>Appartamento molto bello, spazioso, perfettamente pulito, super accessoriato e con 2 splendide terrazze dove rilassarsi e pranzare. Fabrizio è un host molto gentile, premuroso ed attento a rendere il soggiorno il più piacevole possibile. Lo consiglio a tutti! Esperienza da ripetere appena torno in zona.</p>
-          <p><strong>Silvia — Giugno 2024</strong> · <span>Recensione su airbnb.com</span></p>
+          <p><strong>Ospite — Giugno 2024</strong> · <span>Recensione su airbnb.com</span></p>
         </div>
       </div>
 
       <div class="recensioni-azioni rivela">
-        <a href="https://www.booking.com/hotel/it/aurora-appartamento-terni.it.html?auth_success=1&account_created=1#tab-reviews" target="_blank" rel="noopener noreferrer" class="bottone secondario">
+        <a href="https://www.booking.com/hotel/it/aurora-appartamento-terni.it.html#tab-reviews" target="_blank" rel="noopener noreferrer" class="bottone secondario">
           Leggi tutte le recensioni su Booking.com
         </a>
-        <a href="https://www.airbnb.com.mt/rooms/1003445404491040063?source_impression_id=p3_1797705889_P3SFiZQnmoLVEsO5" target="_blank" rel="noopener noreferrer" class="bottone secondario">
+        <a href="https://www.airbnb.com.mt/rooms/1003445404491040063" target="_blank" rel="noopener noreferrer" class="bottone secondario">
           Leggi tutte le recensioni su Airbnb.com
         </a>
       </div>
@@ -283,6 +283,7 @@
         <form class="rivela" action="https://formsubmit.co/fabriziopistello@gmail.com" method="POST">
           <input type="hidden" name="_subject" value="Nuova richiesta disponibilità - Casa Vacanze">
           <input type="hidden" name="_captcha" value="false">
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none">
           <input type="hidden" name="_template" value="table">
           <label>Nome e cognome <input type="text" name="nome" autocomplete="name" required></label>
           <label>Email <input type="email" name="email" autocomplete="email" required></label>
@@ -482,6 +483,14 @@
     var mappaCont = d.getElementById('mappa-contenitore');
     var btnMappa = d.getElementById('attiva-mappa');
     var btnApriCookie = d.getElementById('apri-cookie');
+    var mappaOriginale = mappaCont ? mappaCont.innerHTML : '';
+
+    function rimuoviMappa() {
+      if (!mappaCont || !mappaCont.querySelector('iframe')) return;
+      mappaCont.innerHTML = mappaOriginale;
+      var nuovoBtn = d.getElementById('attiva-mappa');
+      if (nuovoBtn) nuovoBtn.addEventListener('click', function () { salvaConsenso('all'); });
+    }
 
     function caricaMappa() {
       if (!mappaCont || mappaCont.querySelector('iframe')) return;
@@ -499,7 +508,7 @@
     function salvaConsenso(valore) {
       try { localStorage.setItem(CHIAVE_COOKIE, valore); } catch (err) {}
       if (banner) banner.hidden = true;
-      if (valore === 'all') caricaMappa();
+      if (valore === 'all') caricaMappa(); else rimuoviMappa();
     }
 
     var consensoSalvato = null;
