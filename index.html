@@ -286,6 +286,7 @@
         <input type="hidden" name="subject" value="Nuova richiesta disponibilità - Casa Vacanze">
         <input type="hidden" name="from_name" value="Aurora Appartamento - Sito web">
         <input type="hidden" name="redirect" value="https://lupistexx.github.io/aurora-appartamento/">
+        <input type="hidden" name="notti" id="notti" value="">
         <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
         <label>Nome e cognome <input type="text" name="nome" autocomplete="name" required></label>
         <label>Email <input type="email" name="email" autocomplete="email" required></label>
@@ -536,6 +537,25 @@
     if (btnApriCookie && banner) {
       btnApriCookie.addEventListener('click', function () { banner.hidden = false; });
     }
+  })();
+    (function () {
+    var arrivo = document.querySelector('input[name="arrivo"]');
+    var partenza = document.querySelector('input[name="partenza"]');
+    var notti = document.getElementById('notti');
+    if (!arrivo || !partenza || !notti) return;
+
+    function aggiornaNotti() {
+      if (!arrivo.value || !partenza.value) { notti.value = ''; return; }
+      var a = new Date(arrivo.value + 'T00:00:00');
+      var p = new Date(partenza.value + 'T00:00:00');
+      var diff = Math.round((p - a) / 86400000);
+      notti.value = diff > 0 ? diff : '';
+      partenza.setCustomValidity(diff > 0 ? '' : 'La partenza deve essere dopo l\u2019arrivo.');
+    }
+
+    arrivo.addEventListener('change', aggiornaNotti);
+    partenza.addEventListener('change', aggiornaNotti);
+    arrivo.form.addEventListener('submit', aggiornaNotti);
   })();
   </script>
 
