@@ -280,25 +280,28 @@
           </ul>
         </aside>
 
-        <form class="rivela" action="https://formsubmit.co/fabriziopistello@gmail.com" method="POST">
-          <input type="hidden" name="_subject" value="Nuova richiesta disponibilità - Casa Vacanze">
-          <input type="hidden" name="_captcha" value="false">
-          <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none">
-          <input type="hidden" name="_template" value="table">
-          <label>Nome e cognome <input type="text" name="nome" autocomplete="name" required></label>
-          <label>Email <input type="email" name="email" autocomplete="email" required></label>
-          <div class="coppia">
-            <label>Arrivo <input type="date" name="arrivo" required></label>
-            <label>Partenza <input type="date" name="partenza" required></label>
-          </div>
-          <label>Numero di ospiti <input type="number" name="ospiti" min="1" inputmode="numeric" required></label>
-          <label>Messaggio <textarea name="messaggio" rows="4"></textarea></label>
-          <label class="consenso">
-            <input type="checkbox" name="privacy" required>
-            <span>Ho letto l'<a href="privacy.html" target="_blank" rel="noopener noreferrer">informativa sulla privacy</a></span>
-          </label>
-          <button class="bottone" type="submit">Invia richiesta</button>
-        </form>
+        
+      <form class="rivela" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="4fec53f1-1042-4c15-aa1a-92db9397d164">
+        <input type="hidden" name="subject" value="Nuova richiesta disponibilità - Casa Vacanze">
+        <input type="hidden" name="from_name" value="Aurora Appartamento - Sito web">
+        <input type="hidden" name="redirect" value="https://lupistexx.github.io/aurora-appartamento/">
+        <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
+        <label>Nome e cognome <input type="text" name="nome" autocomplete="name" required></label>
+        <label>Email <input type="email" name="email" autocomplete="email" required></label>
+        <div class="coppia">
+          <label>Arrivo <input type="date" name="arrivo" required></label>
+          <label>Partenza <input type="date" name="partenza" required></label>
+        </div>
+        <label>Numero di ospiti <input type="number" name="ospiti" min="1" inputmode="numeric" required></label>
+        <label>Messaggio <textarea name="messaggio" rows="4"></textarea></label>
+        <label class="consenso">
+          <input type="checkbox" name="privacy" required>
+          <span>Ho letto l'<a href="privacy.html" target="_blank" rel="noopener noreferrer">informativa sulla privacy</a></span>
+        </label>
+        <button class="bottone" type="submit">Invia richiesta</button>
+      </form>
+
       </div>
     </section>
 
